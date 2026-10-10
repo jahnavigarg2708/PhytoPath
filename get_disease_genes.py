@@ -1,93 +1,141 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.chrome.options import Options
-from bs4 import BeautifulSoup
-import pandas as pd
 import time
-import os
+import requests
+import pandas as pd
+
+OT_URL = "https://api.platform.opentargets.org/api/v4/graphql"
+
+SEARCH_QUERY = """
+query($q: String!) {
+  search(queryString: $q, entityNames: ["disease"], page: {index: 0, size: 5}) {
+    hits { id name entity }
+  }
+}
+"""
+
+ASSOC_QUERY = """
+query($id: String!, $size: Int!) {
+  disease(efoId: $id) {
+    id
+    name
+    associatedTargets(page: {index: 0, size: $size}) {
+      count
+      rows {
+        score
+        target {
+          id
+          approvedSymbol
+          approvedName
+          biotype
+          proteinIds { id source }
+        }
+      }
+    }
+  }
+}
+"""
 
 
-def get_disease_genes(condition_name, top_n=50, max_retries=5):
-    wait_times = [3, 6, 12, 20, 30]
+def _post(query, variables, max_retries=3):
+    """POST a GraphQL query to Open Targets, retrying on network/server errors."""
+    wait_times = [2, 5, 10]
     for attempt in range(1, max_retries + 1):
-        result = _try_fetch_disease_genes(condition_name, top_n)
-        if not result.empty:
-            return result
-        print(f"Attempt {attempt}/{max_retries} failed for '{condition_name}'.", flush=True)
-        if attempt < max_retries:
-            time.sleep(wait_times[attempt - 1])
-    print(f"All {max_retries} attempts failed for '{condition_name}'.", flush=True)
+        try:
+            r = requests.post(
+                OT_URL,
+                json={"query": query, "variables": variables},
+                timeout=30,
+            )
+            r.raise_for_status()
+            payload = r.json()
+            if payload.get("errors") and not payload.get("data"):
+                raise ValueError(payload["errors"])
+            return payload["data"]
+        except Exception as e:
+            print(f"Open Targets request failed (attempt {attempt}/{max_retries}): {e}", flush=True)
+            if attempt < max_retries:
+                time.sleep(wait_times[attempt - 1])
+    return None
+
+
+def _fetch_associations(disease_id, sizes=(200, 50)):
+    """Fetch associated targets, falling back to a smaller page size if rejected."""
+    for size in sizes:
+        data = _post(ASSOC_QUERY, {"id": disease_id, "size": size}, max_retries=2)
+        if data and data.get("disease"):
+            return data["disease"]
+    return None
+
+
+def _build_records(disease):
+    """Keep protein-coding targets that have a reviewed (Swiss-Prot) UniProt ID."""
+    rows = (disease.get("associatedTargets") or {}).get("rows") or []
+    records = []
+    skipped = 0
+    for row in rows:
+        target = row.get("target") or {}
+        if target.get("biotype") != "protein_coding":
+            continue
+        swissprot_ids = [
+            p["id"] for p in (target.get("proteinIds") or [])
+            if p.get("source") == "uniprot_swissprot"
+        ]
+        if not swissprot_ids:
+            skipped += 1
+            continue
+        records.append({
+            "symbol": target.get("approvedSymbol"),
+            "name": target.get("approvedName"),
+            "type": "Protein Coding",
+            "relevance_score": round(row["score"], 4),
+            "uniprot_id": swissprot_ids[0],
+            "matched_disease": disease.get("name"),
+            "disease_id": disease.get("id"),
+        })
+    return records, skipped
+
+
+def get_disease_genes(condition_name, top_n=50):
+    """
+    Given ANY disease/condition name, returns a DataFrame of its top associated
+    protein-coding genes from the Open Targets Platform, ranked by association
+    score, each with its reviewed (Swiss-Prot) UniProt accession ID.
+    Returns an empty DataFrame (with a printed reason) if nothing usable is found.
+    """
+    if not condition_name or not condition_name.strip():
+        return pd.DataFrame()
+
+    search_data = _post(SEARCH_QUERY, {"q": condition_name.strip()})
+    if not search_data:
+        return pd.DataFrame()
+
+    hits = (search_data.get("search") or {}).get("hits") or []
+    if not hits:
+        print(f"No disease match found for '{condition_name}'.", flush=True)
+        return pd.DataFrame()
+
+    for hit in hits:
+        disease = _fetch_associations(hit["id"])
+        if not disease:
+            continue
+
+        records, skipped = _build_records(disease)
+        if not records:
+            continue
+
+        df = pd.DataFrame(records)
+        df = df.sort_values("relevance_score", ascending=False).head(top_n).reset_index(drop=True)
+        print(
+            f"Matched '{condition_name}' to '{disease.get('name')}' ({disease.get('id')}); "
+            f"returning {len(df)} genes ({skipped} skipped for lacking a reviewed UniProt ID).",
+            flush=True,
+        )
+        return df
+
+    print(f"No usable gene associations found for '{condition_name}'.", flush=True)
     return pd.DataFrame()
 
 
-def _try_fetch_disease_genes(condition_name, top_n):
-    options = Options()
-    options.add_argument("--headless=new")
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
-    options.add_argument("--disable-gpu")
-    options.add_argument("--window-size=1920,1080")
-    options.add_argument("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
-    if os.path.exists("/usr/bin/chromium"):
-        options.binary_location = "/usr/bin/chromium"
-    driver = webdriver.Chrome(options=options)
-
-    try:
-        url = f"https://www.genecards.org/Search/Keyword?queryString={condition_name}"
-        driver.get(url)
-
-        try:
-            alert = driver.switch_to.alert
-            alert.accept()
-        except:
-            pass
-
-        WebDriverWait(driver, 60).until(
-            EC.presence_of_element_located((By.ID, "SearchResultsTable"))
-        )
-        time.sleep(2)
-
-        soup = BeautifulSoup(driver.page_source, "html.parser")
-        results_table = soup.find("table", id="SearchResultsTable")
-
-        if results_table is None:
-            print(f"GeneCards result table not found for '{condition_name}'.", flush=True)
-            return pd.DataFrame()
-
-        rows = results_table.find_all("tr")
-        data = []
-        for row in rows[1:]:
-            cells = [cell.get_text(strip=True) for cell in row.find_all(["td", "th"])]
-            if len(cells) >= 7:
-                data.append({
-                    "symbol": cells[2], "name": cells[3], "type": cells[4],
-                    "relevance_score": cells[5], "knowledge_score": cells[6]
-                })
-
-        df = pd.DataFrame(data)
-        if df.empty:
-            return df
-
-        df = df[df["type"] == "Protein Coding"]
-        df["relevance_score"] = pd.to_numeric(df["relevance_score"], errors="coerce")
-        df = df.sort_values("relevance_score", ascending=False).head(top_n).reset_index(drop=True)
-
-        from uniprot_lookup import get_uniprot_id
-        df["uniprot_id"] = [get_uniprot_id(s) for s in df["symbol"]]
-
-        print(f"Found {len(df)} protein-coding genes for '{condition_name}'", flush=True)
-        return df
-
-    except Exception as e:
-        print(f"GeneCards fetch failed for '{condition_name}': {e}", flush=True)
-        return pd.DataFrame()
-
-    finally:
-        driver.quit()
-
-
 if __name__ == "__main__":
-    anxiety_genes = get_disease_genes("anxiety")
-    print(anxiety_genes.head(10))
+    condition = input("Enter a disease or condition: ").strip()
+    result = get_disease_genes(condition)
+    print(result.head(15).to_string())
