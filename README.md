@@ -1,85 +1,68 @@
 # PhytoPath
 
-A reusable computational pipeline and interactive web tool for medicinal-plant 
-phytochemical–target–disease association analysis. Given any medicinal plant and any 
-disease/condition, PhytoPath automates compound retrieval, target prediction, 
-disease-gene association, candidate overlap analysis, and network visualisation — 
-rather than performing a single manual, plant-specific case study.
+A reusable computational pipeline and web tool for exploring how the compounds of a medicinal plant might relate to a disease. Enter any medicinal plant and any disease or condition; PhytoPath retrieves the plant's phytochemicals, predicts their likely human protein targets, retrieves genes associated with the disease, and highlights where the two overlap, with an interactive network of the results.
 
-**Live tool:** [phytopath.streamlit.app](https://phytopath.streamlit.app)
+**Live tool:** https://phytopath.streamlit.app
 
-## Background
-This project builds on the author's BSc dissertation (rbcL-based taxonomic 
-classification of ten Ayurvedic plants, Delhi University) and an earlier single-plant 
-case study (Withania somnifera and anxiety-related targets). PhytoPath generalises 
-that case study into reusable software, following explicit guidance from the project 
-supervisor (Prof. Mansaf Alam, Dept. of Computer Science, JMI) to build a tool.
+> The live tool runs on a free community cloud. It may take a moment to wake up after inactivity, and target prediction takes roughly a minute per compound the first time (results are cached afterwards).
 
-## Pipeline stages
-1. **Compound retrieval** ✅ — given a plant name, retrieves its full phytochemical 
-   profile from IMPPAT (all plant parts, in one request), including SMILES structures. 
-   Validated across multiple unrelated plants (Withania somnifera, Ocimum tenuiflorum, 
-   Ocimum americanum).
-2. **Target prediction** ✅ — automates submission of each compound's SMILES to 
-   SwissTargetPrediction (headless Selenium), returning ranked predicted human protein 
-   targets. Includes explicit element-wait logic and retry with exponential backoff to 
-   handle variable cloud-server response times.
-3. **Disease association** ✅ — given a condition name, retrieves associated 
-   protein-coding genes from GeneCards (headless Selenium), each mapped to a UniProt 
-   accession ID via the UniProt REST API. Includes retry logic with exponential 
-   backoff to handle intermittent failures (see Known Limitations).
-4. **Overlap analysis** ✅ — cross-references predicted compound targets against 
-   disease-associated genes using stable UniProt accession IDs (not text/symbol 
-   matching), for scientifically defensible identifier matching.
-5. **Interface** ✅ — Streamlit app: plant selection with plant-part and compound-count 
-   control (with time estimate), live-progress target prediction, disease input, 
-   overlap results, all running headless. Input validation prevents empty submissions. 
-   Changing an upstream input (plant, compound count, condition) correctly clears all 
-   downstream results rather than leaving stale data displayed.
-6. **Caching** ✅ — per-compound local caching; repeated or partially-overlapping 
-   compound selections reuse cached results rather than re-querying external servers.
-7. **Network visualisation** ✅ — interactive compound–target network diagram rendered 
-   in-app (via pyvis), plus a downloadable CSV export compatible with Cytoscape.
-8. **Deployment** ✅ — live on Streamlit Community Cloud. Required cloud-specific 
-   hardening: Chromium installed via `packages.txt`; headless Chrome launched with 
-   `--no-sandbox`, `--disable-dev-shm-usage`, `--disable-gpu`; binary path set 
-   conditionally so the same code runs correctly both locally (Windows/Mac) and on 
-   the cloud's Linux environment.
-9. **Revisitable results links** *(planned)* — unique, shareable link per run.
-10. **DisGeNET integration** *(pending)* — second, independent disease-gene source via 
-    documented REST API; account approval requested, awaiting response.
-11. **Docking** — explicitly not part of this semester's project scope.
+## What it does
 
-## Key preliminary finding (from the earlier case study)
-Two Withania somnifera compounds (Hygrine, Cuscohygrine) were predicted to target 
-**HTR1A** (serotonin receptor 1A), a clinically validated anxiolytic drug target 
-(e.g. buspirone). This is a computationally predicted association, not evidence of 
-clinical efficacy, and is treated as a hypothesis for further investigation rather 
-than a confirmed result.
+1. **Compounds.** Enter a plant's scientific name. PhytoPath retrieves its known phytochemicals and their structures from IMPPAT, and shows which plant parts they come from. You choose the plant part and how many compounds to analyse.
+2. **Targets.** Each compound's structure is submitted to SwissTargetPrediction, returning ranked predicted human protein targets.
+3. **Disease genes.** Enter a disease or condition. PhytoPath resolves it to a disease term in the Open Targets Platform and retrieves the top associated protein-coding genes, ranked by association score.
+4. **Overlap.** Predicted targets are compared with the disease genes using stable UniProt accession IDs, not gene-name text.
+5. **Network.** The overlapping compound-target pairs are drawn as an interactive network, with a CSV export that can be imported into Cytoscape.
 
-## Known limitations
-- **GeneCards and SwissTargetPrediction retrieval, implemented via browser automation, 
-  experience intermittent failures when deployed on cloud infrastructure** — likely 
-  due to bot-detection measures affecting shared cloud IP ranges, observed as 
-  inconsistent timeouts not reproducible locally. Retry logic with exponential backoff 
-  (up to 5 attempts) mitigates but does not eliminate this; across an 11-run sample, 
-  roughly half required more than one attempt. DisGeNET, via a documented API rather 
-  than scraping, is expected to be more reliable once integrated.
-- Disease-gene results from GeneCards are limited to their default result-page size 
-  (~17–20 genes); their expanded-results API returns 403 errors on automated access.
-- Caching is local to the running instance, not shared across deployments or users.
-- No fallback/alternative data source per pipeline step yet (flagged as a future 
-  direction, not current scope).
+Changing any earlier input (plant, compound selection, disease) clears every result that depended on it, so the page never shows results from mixed inputs.
+
+## Run it locally
+
+Requirements: Python (developed with 3.13) and Google Chrome (needed for the target prediction step).
+
+```
+git clone https://github.com/jahnavigarg2708/PhytoPath.git
+cd PhytoPath
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate   # macOS / Linux
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Project structure
+
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit interface |
+| `pipeline.py` | Core pipeline logic used by the interface |
+| `get_compounds.py` | IMPPAT compound and structure retrieval |
+| `get_targets.py` | SwissTargetPrediction automation |
+| `get_disease_genes.py` | Disease-gene retrieval (Open Targets Platform API) |
+| `get_overlap.py` | UniProt-ID-based overlap analysis |
+| `network_viz.py` | Interactive network diagram |
+| `cache.py` | Per-compound result caching |
+| `PRD.md` | Product requirements and design notes |
 
 ## Data sources
-IMPPAT, SwissTargetPrediction, GeneCards, UniProt (DisGeNET planned)
 
-## Tools used
-Python, Streamlit, Selenium, BeautifulSoup, pandas, pyvis, requests
+- [IMPPAT](https://cb.imsc.res.in/imppat/): Indian Medicinal Plants, Phytochemistry and Therapeutics
+- [SwissTargetPrediction](http://www.swisstargetprediction.ch/): target prediction for small molecules
+- [Open Targets Platform](https://platform.opentargets.org/): disease-target associations
 
-## Status
-Deployed, functional end-to-end prototype. MSc Bioinformatics minor project, Jamia 
-Millia Islamia, supervised by Prof. Mansaf Alam.
+Please consult each resource's own citation guidance if you use results from this tool. PhytoPath is intended for low-volume academic use; users should follow each resource's terms of use.
+
+## Known limitations
+
+- Target prediction depends on a third-party web interface rather than a public API. It can be slow, and it may stop working if that site changes. Retries with increasing delays are used to handle temporary failures.
+- A free-text disease name is matched to the closest disease term in Open Targets. The matched term is displayed so it can be checked.
+- Only protein-coding genes that have a reviewed UniProt ID are kept from the disease results.
+- Caching is local to the running instance and is not shared between users or deployments.
+
+## Responsible use
+
+PhytoPath is a hypothesis-generation tool. A predicted compound-target-disease link is a computational suggestion, not evidence that a plant or compound treats a disease. Any finding needs independent experimental or clinical validation.
 
 ## Author
-Jahnavi Garg
+
+Jahnavi Garg, MSc Bioinformatics, Jamia Millia Islamia

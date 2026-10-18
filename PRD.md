@@ -1,101 +1,79 @@
-# PhytoPath — Product Requirements Document
+# PhytoPath: Product Requirements Document
 
 ## 1. Overview
-PhytoPath is a general-purpose, deployed computational pipeline and web tool for 
-medicinal-plant phytochemical–target–disease association analysis. Given any 
-medicinal plant and any disease/condition, it automates compound retrieval, target 
-prediction, disease-gene retrieval, candidate overlap analysis, and network 
-visualisation.
+PhytoPath is a general-purpose, deployed web tool for medicinal-plant phytochemical-target-disease association analysis. Given any plant and any disease or condition, it automates compound retrieval, target prediction, disease-gene retrieval, overlap analysis and network visualisation.
 
-## 2. Problem Statement
-Network pharmacology analyses of medicinal plants are typically manual, one-time, 
-single-plant exercises. The underlying workflow is reusable in principle but rarely 
-implemented as reusable software. PhytoPath addresses this by building and deploying 
-a working, general-purpose pipeline rather than a single case study.
+## 2. Problem
+Network pharmacology analyses of medicinal plants are usually carried out by hand, for one plant and one condition at a time. The underlying workflow is the same each time but is rarely packaged as reusable software. PhytoPath automates the workflow so it can be applied to any plant and condition without repeating the manual process.
 
-## 3. Target Users
-Researchers, students, and academics investigating the possible molecular basis of 
-traditional medicinal plant use — a hypothesis-generation tool, not a diagnostic or 
-clinical decision-making tool.
+## 3. Intended users
+Students and researchers who want a starting hypothesis about the possible molecular basis of a medicinal plant's traditional use. It is not a diagnostic or clinical decision tool.
 
-## 4. System Architecture
+## 4. Architecture
 
 ### 4.1 Data flow
-Plant name → IMPPAT → Compounds + plant parts + SMILES
-↓
-SwissTargetPrediction → Predicted targets (+ UniProt ID)
+```
+Plant name -> IMPPAT -> compounds, plant parts, structures (SMILES)
+                              |
+                              v
+        SwissTargetPrediction -> predicted human protein targets (UniProt IDs)
 
-Condition name → GeneCards → Disease genes → UniProt ID mapping
-↓
-UniProt-ID-based overlap analysis
-↓
-Network visualisation + Cytoscape CSV export
+Condition name -> Open Targets Platform -> disease-associated genes (UniProt IDs)
+                              |
+                              v
+              Overlap analysis (UniProt-ID matching)
+                              |
+                              v
+        Interactive network + Cytoscape-compatible CSV export
+```
 
 ### 4.2 Modules
 | Module | Responsibility |
 |---|---|
-| `get_compounds.py` | IMPPAT compound + SMILES retrieval |
-| `get_targets.py` | SwissTargetPrediction automation, with retry/backoff |
-| `get_disease_genes.py` | GeneCards retrieval + UniProt mapping, with retry/backoff |
-| `uniprot_lookup.py` | UniProt REST API gene→accession-ID lookup |
-| `network_viz.py` | Interactive network diagram (pyvis) |
-| `cache.py` | Per-compound local result caching |
-| `pipeline.py` | Core orchestration layer; single source of truth for pipeline logic |
-| `app.py` | Streamlit interface; calls `pipeline.py`, handles display and session state |
+| `get_compounds.py` | Retrieves compounds and structures from IMPPAT. The compound table is identified by its content, so layout changes do not break parsing. |
+| `get_targets.py` | Automates SwissTargetPrediction with headless Chrome, using explicit element waits and retries with increasing delays. |
+| `get_disease_genes.py` | Resolves a disease name to an Open Targets disease term, then retrieves its top associated protein-coding genes (reviewed UniProt IDs only), ranked by association score. Uses the public GraphQL API with retries. |
+| `get_overlap.py` | Matches predicted targets to disease genes by UniProt accession ID. |
+| `network_viz.py` | Builds the interactive compound-target network. |
+| `cache.py` | Caches target-prediction results per compound, so repeated or partly overlapping selections reuse earlier results. |
+| `pipeline.py` | Orchestration layer; the single source of pipeline logic. |
+| `app.py` | Streamlit interface. Calls `pipeline.py`, manages session state, and clears dependent results when an earlier input changes. |
 
-### 4.3 Tech stack
-Python, pandas, BeautifulSoup, Selenium (headless, cloud-hardened), Streamlit, pyvis, 
-requests.
+### 4.3 Stack
+Python, Streamlit, Selenium (headless Chrome), BeautifulSoup, pandas, requests, pyvis.
 
-### 4.4 Data sources
-IMPPAT, SwissTargetPrediction, GeneCards, UniProt REST API (DisGeNET planned).
+### 4.4 Deployment
+Hosted on Streamlit Community Cloud. Chromium is installed through `packages.txt`. Chrome runs headless with container-safe flags (`--no-sandbox`, `--disable-dev-shm-usage`, `--disable-gpu`). The Chromium path is set only when it exists, so the same code runs locally on Windows, macOS and Linux and on the cloud.
 
-### 4.5 Deployment
-Live on Streamlit Community Cloud. Chromium installed via `packages.txt`; headless 
-Chrome configured with `--no-sandbox`, `--disable-dev-shm-usage`, `--disable-gpu`; 
-Chromium binary path set conditionally (checked via `os.path.exists`) so identical 
-code runs correctly on local Windows/Mac development environments and the cloud's 
-Linux environment without modification.
+## 5. Functional requirements (implemented)
+- Accept any plant scientific name; show available plant parts and let the user choose the part and number of compounds, with a time estimate.
+- Show live progress during target prediction and reuse cached results where possible.
+- Accept any disease or condition; display which disease term it was matched to.
+- Compute overlap by UniProt ID; display results as a table and an interactive network; export the network as CSV.
+- Validate inputs; show clear messages when an external service fails.
+- When an earlier input changes, immediately clear all results that depend on it.
 
-## 5. Current Status
-Deployed, functional prototype. All core pipeline stages implemented and validated 
-end-to-end, including UniProt-ID-based overlap matching, per-compound caching, 
-in-app network visualisation, and cloud deployment. Input validation and correct 
-session-state invalidation (changing an upstream input clears stale downstream 
-results) are implemented.
+## 6. Known limitations
+- Target prediction relies on a third-party web interface (no public API), so it is slow (about one minute per uncached compound) and sensitive to site changes. Retries mitigate temporary failures but do not remove the dependency.
+- IMPPAT retrieval depends on the structure of its web pages.
+- Free-text disease names resolve to the top-matching Open Targets term; very broad or misspelled terms may match unexpectedly.
+- Genes without a reviewed UniProt ID are excluded from disease results.
+- Association scores from Open Targets are bunched closely for some diseases, so a top-N cutoff separates genes less sharply there.
+- Caching is local to each running instance.
 
-## 6. Known Limitations
-- GeneCards and SwissTargetPrediction automation show intermittent failures 
-  specifically under cloud deployment (not reproduced locally), most plausibly due to 
-  bot-detection on shared cloud IP ranges. Mitigated via retry logic with exponential 
-  backoff (up to 5 attempts); not fully eliminated. This is documented as an 
-  observed, measured limitation (approx. 50% of GeneCards calls required a retry 
-  across an 11-run sample), not a hidden defect.
-- GeneCards results capped at ~17–20 genes (default page size); their 
-  expanded-results API is protected against automated access.
-- Single disease-gene source currently in production; DisGeNET integration pending 
-  account approval (follow-up requested).
-- Local, non-shared caching.
-- No fallback/alternative data source per step (future direction, not current scope).
+## 7. Roadmap
+1. Systematic validation across several plant-condition pairs, with recorded counts and runtimes.
+2. Formal step-by-step (pseudocode) specification of the algorithm.
+3. Optional second disease-gene source, for cross-checking and added resilience.
+4. Shareable links to saved results.
+5. Optional display of plant-part therapeutic-use context from IMPPAT.
+6. Interface polish.
 
-## 7. Roadmap (priority order)
-1. DisGeNET integration as a second, independent, API-based disease-gene source 
-   (also expected to improve reliability over scraping-based GeneCards retrieval)
-2. Formal algorithm specification of the pipeline (structured pseudocode/stepwise
-   description), to strengthen methodological clarity.
-3. Systematic validation with reported statistics across multiple plant/condition 
-   pairs to support claims where directly comparable prior is unavailable.
-4. Revisitable results links (unique URL per run)
-5. Optional: plant-part therapeutic-use context display (IMPPAT already contains 
-   this data; suggested by ICGEB guest faculty as a way to support users without 
-   prior domain research — not an AI/chatbot feature)
-6. Streamlit UI visual polish
+## 8. Out of scope (current version)
+Molecular docking, AI or chatbot features, wet-lab validation, multi-user shared caching.
 
-## 8. Explicitly Out of Scope (this semester)
-Molecular docking, AI/LLM-based result interpretation or chatbot features, wet-lab 
-validation, fallback/alternative-tool layers per pipeline step, shared/multi-user 
-caching infrastructure.
+## 9. Responsible use
+Outputs are computational hypotheses. A predicted association does not establish efficacy or safety; independent validation is required.
 
 ## Author
 Jahnavi Garg, MSc Bioinformatics, Jamia Millia Islamia
-Supervisor: Prof. Mansaf Alam
