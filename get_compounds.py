@@ -1,91 +1,92 @@
-import requests
-import time
-from bs4 import BeautifulSoup
+import os
+from functools import lru_cache
+
 import pandas as pd
 
-headers = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-}
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+ASSOC_FILE = os.path.join(DATA_DIR, "imppat_plant_phytochemical.tsv")  # IMPPAT download file 7
+CHEM_FILE = os.path.join(DATA_DIR, "imppat_phytochemicals.tsv")        # IMPPAT download file 2
+
+
+def _read_tsv(path):
+    return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, encoding="utf-8")
+
+
+def _find_col(df, *keys):
+    """Find a column whose name contains all keys, ignoring case, spaces and underscores."""
+    for col in df.columns:
+        norm = col.lower().replace(" ", "").replace("_", "")
+        if all(k in norm for k in keys):
+            return col
+    raise KeyError(f"No column matching {keys} in {list(df.columns)}")
+
+
+@lru_cache(maxsize=1)
+def _load():
+    """Read both IMPPAT files once and return tidy tables."""
+    assoc = _read_tsv(ASSOC_FILE)
+    chem = _read_tsv(CHEM_FILE)
+
+    assoc = assoc.rename(columns={
+        _find_col(assoc, "medicinal", "plant"): "plant",
+        _find_col(assoc, "plantpart"): "plant_part",
+        _find_col(assoc, "phytochemical", "identifier"): "impphy_id",
+    })[["plant", "plant_part", "impphy_id"]]
+
+    chem = chem.rename(columns={
+        _find_col(chem, "phytochemical", "identifier"): "impphy_id",
+        _find_col(chem, "phytochemical", "name"): "compound_name",
+        _find_col(chem, "canonical"): "SMILES",
+    })[["impphy_id", "compound_name", "SMILES"]]
+    chem = chem.drop_duplicates("impphy_id")
+
+    return assoc, chem
+
+
+@lru_cache(maxsize=1)
+def _smiles_map():
+    _, chem = _load()
+    return dict(zip(chem["impphy_id"], chem["SMILES"]))
+
 
 def get_compounds(plant_name):
     """
-    Given a plant's scientific name, returns a DataFrame of all its known 
-    phytochemicals from IMPPAT, including plant part and IMPPAT ID.
+    Given a plant's scientific name, returns a DataFrame of its known
+    phytochemicals from the local IMPPAT files, including plant part and IMPPAT ID.
     """
-    url = f"https://cb.imsc.res.in/imppat/phytochemical/{plant_name.replace(' ', '%20')}"
-    response = requests.get(url, headers=headers)
-    soup = BeautifulSoup(response.text, "html.parser")
+    assoc, chem = _load()
+    key = plant_name.strip().lower()
+    hits = assoc[assoc["plant"].str.strip().str.lower() == key]
 
-    tables = soup.find_all("table")
-
-    def looks_like_compound_table(table):
-        rows = table.find_all("tr")
-        if len(rows) < 2:
-            return False
-        sample_cells = [c.get_text(strip=True) for c in rows[1].find_all(["td", "th"])]
-        return len(sample_cells) >= 4 and sample_cells[2].upper().startswith("IMP")
-
-    compound_table = None
-    for t in tables:
-        if looks_like_compound_table(t):
-            compound_table = t
-            break
-
-    if compound_table is None:
-        print(f"Could not find compound table for {plant_name}")
+    if hits.empty:
+        print(f"No IMPPAT entry for {plant_name}")
         return pd.DataFrame()
 
-    rows = compound_table.find_all("tr")
-    data = []
-
-    for row in rows[1:]:  # skip header row
-        cells = [cell.get_text(strip=True) for cell in row.find_all(["td", "th"])]
-        if len(cells) >= 4:
-            data.append({
-                "plant": cells[0],
-                "plant_part": cells[1],
-                "impphy_id": cells[2],
-                "compound_name": cells[3]
-            })
-
-    df = pd.DataFrame(data)
+    df = (
+        hits.drop_duplicates(["plant_part", "impphy_id"])
+        .merge(chem[["impphy_id", "compound_name"]], on="impphy_id", how="left")
+        [["plant", "plant_part", "impphy_id", "compound_name"]]
+        .reset_index(drop=True)
+    )
     print(f"Found {len(df)} compounds for {plant_name}")
     return df
 
-def get_smiles(compound_id):
-    """
-    Given an IMPPAT phytochemical ID, returns its SMILES string.
-    """
-    url = f"https://cb.imsc.res.in/imppat/phytochemical-detailedpage/{compound_id}"
-    response = requests.get(url, headers=headers)
-    soup = BeautifulSoup(response.text, "html.parser")
 
-    smiles_label = soup.find(string=lambda text: text and "SMILES" in text)
-    if smiles_label:
-        br_tag = smiles_label.find_next("br")
-        return br_tag.next_sibling.get_text(strip=True)
-    return None
+def get_smiles(compound_id):
+    """Given an IMPPAT phytochemical ID, returns its SMILES string (or None)."""
+    smiles = _smiles_map().get(compound_id, "")
+    return smiles if smiles else None
 
 
 def add_smiles(compounds_df, max_compounds=20):
-    """
-    Given a DataFrame from get_compounds(), fetches SMILES for each compound
-    (up to max_compounds) and adds it as a new column.
-    """
+    """Adds a SMILES column for up to max_compounds rows of a get_compounds() DataFrame."""
     df = compounds_df.head(max_compounds).copy()
-    smiles_list = []
-    
-    for index, row in df.iterrows():
-        print(f"Fetching SMILES for {row['compound_name']} ({row['impphy_id']})...")
-        smiles_list.append(get_smiles(row["impphy_id"]))
-        time.sleep(1)
-    
-    df["SMILES"] = smiles_list
+    df["SMILES"] = [get_smiles(i) for i in df["impphy_id"]]
     return df
+
 
 # Quick test, only runs when this file is executed directly
 if __name__ == "__main__":
     tulsi_df = get_compounds("Ocimum tenuiflorum")
     tulsi_root = tulsi_df[tulsi_df["plant_part"] == "root"]
-    tulsi_with_smiles = add_smiles(tulsi_root, max_compounds=5)
-    print(tulsi_with_smiles)
+    print(add_smiles(tulsi_root, max_compounds=5))

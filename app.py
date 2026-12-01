@@ -233,9 +233,10 @@ if "targets_df" in st.session_state:
     if "disease_genes_df" in st.session_state:
         ddf = st.session_state["disease_genes_df"]
         with section("s3_out"):
-            if "matched_disease" in ddf.columns and not ddf.empty:
+            if "matched_disease" in ddf.columns and "disease_id" in ddf.columns and not ddf.empty:
                 st.caption(
                     f"Matched to disease: **{ddf['matched_disease'].iloc[0]}** "
+                    f"({ddf['disease_id'].iloc[0]}) "
                     "· Source: Open Targets Platform (higher score = stronger evidence)"
                 )
             st.write(f"Currently holding {len(ddf)} protein-coding genes.")

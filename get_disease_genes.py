@@ -66,6 +66,17 @@ def _fetch_associations(disease_id, sizes=(200, 50)):
     return None
 
 
+# Human disease ontologies, tried first. Mouse-phenotype terms (MP_) and others come after.
+PREFERRED_PREFIXES = ("MONDO_", "EFO_", "Orphanet_", "OTAR_")
+
+
+def _rank_hits(hits):
+    """Put human disease terms ahead of other ontologies, keeping the original order within each group."""
+    preferred = [h for h in hits if str(h.get("id", "")).startswith(PREFERRED_PREFIXES)]
+    others = [h for h in hits if not str(h.get("id", "")).startswith(PREFERRED_PREFIXES)]
+    return preferred + others
+
+
 def _build_records(disease):
     """Keep protein-coding targets that have a reviewed (Swiss-Prot) UniProt ID."""
     rows = (disease.get("associatedTargets") or {}).get("rows") or []
@@ -113,7 +124,7 @@ def get_disease_genes(condition_name, top_n=50):
         print(f"No disease match found for '{condition_name}'.", flush=True)
         return pd.DataFrame()
 
-    for hit in hits:
+    for hit in _rank_hits(hits):
         disease = _fetch_associations(hit["id"])
         if not disease:
             continue

@@ -46,9 +46,17 @@ streamlit run app.py
 
 ## Data sources
 
-- [IMPPAT](https://cb.imsc.res.in/imppat/): Indian Medicinal Plants, Phytochemistry and Therapeutics
-- [SwissTargetPrediction](http://www.swisstargetprediction.ch/): target prediction for small molecules
-- [Open Targets Platform](https://platform.opentargets.org/): disease-target associations
+- [IMPPAT](https://cb.imsc.res.in/imppat/): Indian Medicinal Plants, Phytochemistry and Therapeutics.
+- [SwissTargetPrediction](http://www.swisstargetprediction.ch/): target prediction for small molecules.
+- [Open Targets Platform](https://platform.opentargets.org/): disease-target associations.
+
+### IMPPAT dataset acknowledgement
+
+PhytoPath uses datasets downloaded from the [IMPPAT database](https://cb.imsc.res.in/imppat/download).
+
+The original datasets are retained in their unmodified form and used for non-commercial academic research. IMPPAT's stated licence is CC BY-NC-ND 4.0. The data are intended for research purposes and should not be used for self-diagnosis or medical treatment.
+
+PhytoPath is an independent academic project and is not affiliated with or endorsed by the IMPPAT developers.
 
 Please consult each resource's own citation guidance if you use results from this tool. PhytoPath is intended for low-volume academic use; users should follow each resource's terms of use.
 
