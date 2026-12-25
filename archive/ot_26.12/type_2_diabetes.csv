@@ -1,0 +1,51 @@
+symbol,name,type,relevance_score,uniprot_id,matched_disease,disease_id
+KCNJ11,potassium inwardly rectifying channel subfamily J member 11,Protein Coding,0.8731,Q14654,type 2 diabetes mellitus,MONDO_0005148
+ABCC8,ATP binding cassette subfamily C member 8,Protein Coding,0.8725,Q09428,type 2 diabetes mellitus,MONDO_0005148
+GCK,glucokinase,Protein Coding,0.8649,P35557,type 2 diabetes mellitus,MONDO_0005148
+PPARG,peroxisome proliferator activated receptor gamma,Protein Coding,0.8595,P37231,type 2 diabetes mellitus,MONDO_0005148
+HNF1A,HNF1 homeobox A,Protein Coding,0.8504,P20823,type 2 diabetes mellitus,MONDO_0005148
+INSR,insulin receptor,Protein Coding,0.773,P06213,type 2 diabetes mellitus,MONDO_0005148
+HNF1B,HNF1 homeobox B,Protein Coding,0.7688,P35680,type 2 diabetes mellitus,MONDO_0005148
+HNF4A,hepatocyte nuclear factor 4 alpha,Protein Coding,0.7677,P41235,type 2 diabetes mellitus,MONDO_0005148
+GLP1R,glucagon like peptide 1 receptor,Protein Coding,0.7628,P43220,type 2 diabetes mellitus,MONDO_0005148
+WFS1,wolframin ER transmembrane glycoprotein,Protein Coding,0.7597,O76024,type 2 diabetes mellitus,MONDO_0005148
+PAX4,paired box 4,Protein Coding,0.7301,O43316,type 2 diabetes mellitus,MONDO_0005148
+AKT2,AKT serine/threonine kinase 2,Protein Coding,0.7195,P31751,type 2 diabetes mellitus,MONDO_0005148
+NDUFS4,NADH:ubiquinone oxidoreductase subunit S4,Protein Coding,0.7186,O43181,type 2 diabetes mellitus,MONDO_0005148
+SLC30A8,solute carrier family 30 member 8,Protein Coding,0.7071,Q8IWU4,type 2 diabetes mellitus,MONDO_0005148
+GPD2,glycerol-3-phosphate dehydrogenase 2,Protein Coding,0.7029,P43304,type 2 diabetes mellitus,MONDO_0005148
+SLC2A2,solute carrier family 2 member 2,Protein Coding,0.6962,P11168,type 2 diabetes mellitus,MONDO_0005148
+NEUROD1,neuronal differentiation 1,Protein Coding,0.6858,Q13562,type 2 diabetes mellitus,MONDO_0005148
+ENPP1,ectonucleotide pyrophosphatase/phosphodiesterase 1,Protein Coding,0.6551,P22413,type 2 diabetes mellitus,MONDO_0005148
+MT-ND1,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 1,Protein Coding,0.6551,P03886,type 2 diabetes mellitus,MONDO_0005148
+CDKAL1,CDKAL1 threonylcarbamoyladenosine tRNA methylthiotransferase,Protein Coding,0.6467,Q5VV42,type 2 diabetes mellitus,MONDO_0005148
+GIPR,gastric inhibitory polypeptide receptor,Protein Coding,0.6464,P48546,type 2 diabetes mellitus,MONDO_0005148
+NDUFS3,NADH:ubiquinone oxidoreductase core subunit S3,Protein Coding,0.6451,O75489,type 2 diabetes mellitus,MONDO_0005148
+SLC5A2,solute carrier family 5 member 2,Protein Coding,0.6399,P31639,type 2 diabetes mellitus,MONDO_0005148
+DPP4,dipeptidyl peptidase 4,Protein Coding,0.6366,P27487,type 2 diabetes mellitus,MONDO_0005148
+RFX6,regulatory factor X6,Protein Coding,0.6325,Q8HWS3,type 2 diabetes mellitus,MONDO_0005148
+NDUFB8,NADH:ubiquinone oxidoreductase subunit B8,Protein Coding,0.6304,O95169,type 2 diabetes mellitus,MONDO_0005148
+TCF7L2,transcription factor 7 like 2,Protein Coding,0.6291,Q9NQB0,type 2 diabetes mellitus,MONDO_0005148
+PAM,peptidylglycine alpha-amidating monooxygenase,Protein Coding,0.6273,P19021,type 2 diabetes mellitus,MONDO_0005148
+KCNQ1,potassium voltage-gated channel subfamily Q member 1,Protein Coding,0.6269,P51787,type 2 diabetes mellitus,MONDO_0005148
+NDUFA9,NADH:ubiquinone oxidoreductase subunit A9,Protein Coding,0.6266,Q16795,type 2 diabetes mellitus,MONDO_0005148
+NDUFB6,NADH:ubiquinone oxidoreductase subunit B6,Protein Coding,0.6258,O95139,type 2 diabetes mellitus,MONDO_0005148
+NDUFS5,NADH:ubiquinone oxidoreductase subunit S5,Protein Coding,0.6234,O43920,type 2 diabetes mellitus,MONDO_0005148
+NDUFA5,NADH:ubiquinone oxidoreductase subunit A5,Protein Coding,0.6184,Q16718,type 2 diabetes mellitus,MONDO_0005148
+MT-ND6,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 6,Protein Coding,0.6171,P03923,type 2 diabetes mellitus,MONDO_0005148
+NDUFA7,NADH:ubiquinone oxidoreductase subunit A7,Protein Coding,0.616,O95182,type 2 diabetes mellitus,MONDO_0005148
+NDUFB2,NADH:ubiquinone oxidoreductase subunit B2,Protein Coding,0.6158,O95178,type 2 diabetes mellitus,MONDO_0005148
+GIGYF1,GRB10 interacting GYF protein 1,Protein Coding,0.6144,O75420,type 2 diabetes mellitus,MONDO_0005148
+NDUFC2,NADH:ubiquinone oxidoreductase subunit C2,Protein Coding,0.6138,O95298,type 2 diabetes mellitus,MONDO_0005148
+NDUFAB1,NADH:ubiquinone oxidoreductase subunit AB1,Protein Coding,0.6131,O14561,type 2 diabetes mellitus,MONDO_0005148
+NDUFA13,NADH:ubiquinone oxidoreductase subunit A13,Protein Coding,0.6128,Q9P0J0,type 2 diabetes mellitus,MONDO_0005148
+NDUFAF3,NADH:ubiquinone oxidoreductase complex assembly factor 3,Protein Coding,0.6123,Q9BU61,type 2 diabetes mellitus,MONDO_0005148
+MT-ND2,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 2,Protein Coding,0.6118,P03891,type 2 diabetes mellitus,MONDO_0005148
+MT-ND4L,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 4L,Protein Coding,0.6115,P03901,type 2 diabetes mellitus,MONDO_0005148
+MT-ND5,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 5,Protein Coding,0.6099,P03915,type 2 diabetes mellitus,MONDO_0005148
+MT-ND4,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 4,Protein Coding,0.6099,P03905,type 2 diabetes mellitus,MONDO_0005148
+NDUFA10,NADH:ubiquinone oxidoreductase subunit A10,Protein Coding,0.6091,O95299,type 2 diabetes mellitus,MONDO_0005148
+MT-ND3,mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 3,Protein Coding,0.609,P03897,type 2 diabetes mellitus,MONDO_0005148
+NDUFB4,NADH:ubiquinone oxidoreductase subunit B4,Protein Coding,0.6089,O95168,type 2 diabetes mellitus,MONDO_0005148
+NDUFV1,NADH:ubiquinone oxidoreductase core subunit V1,Protein Coding,0.6089,P49821,type 2 diabetes mellitus,MONDO_0005148
+NDUFA1,NADH:ubiquinone oxidoreductase subunit A1,Protein Coding,0.6088,O15239,type 2 diabetes mellitus,MONDO_0005148

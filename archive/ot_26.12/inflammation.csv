@@ -1,0 +1,51 @@
+symbol,name,type,relevance_score,uniprot_id,matched_disease,disease_id
+COL1A1,collagen type I alpha 1 chain,Protein Coding,0.7998,P02452,bone inflammation disease,MONDO_0002614
+LPIN2,lipin 2,Protein Coding,0.7993,Q92539,bone inflammation disease,MONDO_0002614
+IL1RN,interleukin 1 receptor antagonist,Protein Coding,0.7759,P18510,bone inflammation disease,MONDO_0002614
+ANKH,ANKH inorganic pyrophosphate transport regulator,Protein Coding,0.7723,Q9HCJ1,bone inflammation disease,MONDO_0002614
+TYK2,tyrosine kinase 2,Protein Coding,0.754,P29597,bone inflammation disease,MONDO_0002614
+IL6R,interleukin 6 receptor,Protein Coding,0.7536,P08887,bone inflammation disease,MONDO_0002614
+IL12B,interleukin 12B,Protein Coding,0.7477,P29460,bone inflammation disease,MONDO_0002614
+MIF,macrophage migration inhibitory factor,Protein Coding,0.7375,P14174,bone inflammation disease,MONDO_0002614
+JAK1,Janus kinase 1,Protein Coding,0.7195,P23458,bone inflammation disease,MONDO_0002614
+TNF,tumor necrosis factor,Protein Coding,0.7179,P01375,bone inflammation disease,MONDO_0002614
+TRAF3IP2,TRAF3 interacting protein 2,Protein Coding,0.717,O43734,bone inflammation disease,MONDO_0002614
+IL17A,interleukin 17A,Protein Coding,0.7069,Q16552,bone inflammation disease,MONDO_0002614
+JAK2,Janus kinase 2,Protein Coding,0.6969,O60674,bone inflammation disease,MONDO_0002614
+IL1R1,interleukin 1 receptor type 1,Protein Coding,0.6765,P14778,bone inflammation disease,MONDO_0002614
+LACC1,laccase domain multifunctional purine nucleosidase 1,Protein Coding,0.6691,Q8IV20,bone inflammation disease,MONDO_0002614
+PTPN22,protein tyrosine phosphatase non-receptor type 22,Protein Coding,0.6673,Q9Y2R2,bone inflammation disease,MONDO_0002614
+CD86,CD86 molecule,Protein Coding,0.6589,P42081,bone inflammation disease,MONDO_0002614
+PTGER3,prostaglandin E receptor 3,Protein Coding,0.6522,P43115,bone inflammation disease,MONDO_0002614
+TRPA1,transient receptor potential cation channel subfamily A member 1,Protein Coding,0.6521,O75762,bone inflammation disease,MONDO_0002614
+FLT3,fms related receptor tyrosine kinase 3,Protein Coding,0.6496,P36888,bone inflammation disease,MONDO_0002614
+DHODH,dihydroorotate dehydrogenase (quinone),Protein Coding,0.6452,Q02127,bone inflammation disease,MONDO_0002614
+PTGS2,prostaglandin-endoperoxide synthase 2,Protein Coding,0.6404,P35354,bone inflammation disease,MONDO_0002614
+GDF5,growth differentiation factor 5,Protein Coding,0.639,P43026,bone inflammation disease,MONDO_0002614
+PADI4,peptidyl arginine deiminase 4,Protein Coding,0.6363,Q9UM07,bone inflammation disease,MONDO_0002614
+IL6,interleukin 6,Protein Coding,0.6338,P05231,bone inflammation disease,MONDO_0002614
+IL23R,interleukin 23 receptor,Protein Coding,0.6328,Q5VWK5,bone inflammation disease,MONDO_0002614
+NR3C1,nuclear receptor subfamily 3 group C member 1,Protein Coding,0.6327,P04150,bone inflammation disease,MONDO_0002614
+TLR9,toll like receptor 9,Protein Coding,0.6306,Q9NR96,bone inflammation disease,MONDO_0002614
+IL23A,interleukin 23 subunit alpha,Protein Coding,0.6286,Q9NPF7,bone inflammation disease,MONDO_0002614
+TLR7,toll like receptor 7,Protein Coding,0.625,Q9NYK1,bone inflammation disease,MONDO_0002614
+CD80,CD80 molecule,Protein Coding,0.6248,P33681,bone inflammation disease,MONDO_0002614
+TRPV1,transient receptor potential cation channel subfamily V member 1,Protein Coding,0.6239,Q8NER1,bone inflammation disease,MONDO_0002614
+MS4A1,membrane spanning 4-domains A1,Protein Coding,0.6217,P11836,bone inflammation disease,MONDO_0002614
+JAK3,Janus kinase 3,Protein Coding,0.62,P52333,bone inflammation disease,MONDO_0002614
+PTGS1,prostaglandin-endoperoxide synthase 1,Protein Coding,0.618,P23219,bone inflammation disease,MONDO_0002614
+DHFR,dihydrofolate reductase,Protein Coding,0.615,P00374,bone inflammation disease,MONDO_0002614
+SCN8A,sodium voltage-gated channel alpha subunit 8,Protein Coding,0.608,Q9UQD0,bone inflammation disease,MONDO_0002614
+CTLA4,cytotoxic T-lymphocyte associated protein 4,Protein Coding,0.6064,P16410,bone inflammation disease,MONDO_0002614
+PDE4A,phosphodiesterase 4A,Protein Coding,0.6058,P27815,bone inflammation disease,MONDO_0002614
+PDE4D,phosphodiesterase 4D,Protein Coding,0.6039,Q08499,bone inflammation disease,MONDO_0002614
+SCN9A,sodium voltage-gated channel alpha subunit 9,Protein Coding,0.6022,Q15858,bone inflammation disease,MONDO_0002614
+ALOX5,arachidonate 5-lipoxygenase,Protein Coding,0.6011,P09917,bone inflammation disease,MONDO_0002614
+IL12A,interleukin 12A,Protein Coding,0.5991,P29459,bone inflammation disease,MONDO_0002614
+IL1B,interleukin 1 beta,Protein Coding,0.5991,P01584,bone inflammation disease,MONDO_0002614
+STAT4,signal transducer and activator of transcription 4,Protein Coding,0.5975,Q14765,bone inflammation disease,MONDO_0002614
+TRPM8,transient receptor potential cation channel subfamily M member 8,Protein Coding,0.5971,Q7Z2W7,bone inflammation disease,MONDO_0002614
+CD40,CD40 molecule,Protein Coding,0.5938,P25942,bone inflammation disease,MONDO_0002614
+ACAN,aggrecan,Protein Coding,0.5927,P16112,bone inflammation disease,MONDO_0002614
+FAAH,fatty acid amide hydrolase,Protein Coding,0.5925,O00519,bone inflammation disease,MONDO_0002614
+NGF,nerve growth factor,Protein Coding,0.5913,P01138,bone inflammation disease,MONDO_0002614

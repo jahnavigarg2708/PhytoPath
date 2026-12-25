@@ -1,0 +1,51 @@
+symbol,name,type,relevance_score,uniprot_id,matched_disease,disease_id
+GABRA5,gamma-aminobutyric acid type A receptor subunit alpha5,Protein Coding,0.6048,P31644,anxiety,MONDO_0011918
+GABRG2,gamma-aminobutyric acid type A receptor subunit gamma2,Protein Coding,0.6025,P18507,anxiety,MONDO_0011918
+GABRA6,gamma-aminobutyric acid type A receptor subunit alpha6,Protein Coding,0.5997,Q16445,anxiety,MONDO_0011918
+GABRA2,gamma-aminobutyric acid type A receptor subunit alpha2,Protein Coding,0.5988,P47869,anxiety,MONDO_0011918
+GABRB3,gamma-aminobutyric acid type A receptor subunit beta3,Protein Coding,0.5974,P28472,anxiety,MONDO_0011918
+GABRD,gamma-aminobutyric acid type A receptor subunit delta,Protein Coding,0.5968,O14764,anxiety,MONDO_0011918
+GABRA1,gamma-aminobutyric acid type A receptor subunit alpha1,Protein Coding,0.5953,P14867,anxiety,MONDO_0011918
+GABRA4,gamma-aminobutyric acid type A receptor subunit alpha4,Protein Coding,0.5948,P48169,anxiety,MONDO_0011918
+GABRB2,gamma-aminobutyric acid type A receptor subunit beta2,Protein Coding,0.5946,P47870,anxiety,MONDO_0011918
+GABRB1,gamma-aminobutyric acid type A receptor subunit beta1,Protein Coding,0.5936,P18505,anxiety,MONDO_0011918
+GABRA3,gamma-aminobutyric acid type A receptor subunit alpha3,Protein Coding,0.5933,P34903,anxiety,MONDO_0011918
+GABRG3,gamma-aminobutyric acid type A receptor subunit gamma3,Protein Coding,0.5931,Q99928,anxiety,MONDO_0011918
+GABRE,gamma-aminobutyric acid type A receptor subunit epsilon,Protein Coding,0.593,P78334,anxiety,MONDO_0011918
+GABRG1,gamma-aminobutyric acid type A receptor subunit gamma1,Protein Coding,0.5926,Q8N1C3,anxiety,MONDO_0011918
+GABRQ,gamma-aminobutyric acid type A receptor subunit theta,Protein Coding,0.5924,Q9UN88,anxiety,MONDO_0011918
+GABRP,gamma-aminobutyric acid type A receptor subunit pi,Protein Coding,0.5921,O00591,anxiety,MONDO_0011918
+HTR1A,5-hydroxytryptamine receptor 1A,Protein Coding,0.5397,P08908,anxiety,MONDO_0011918
+HRH1,histamine receptor H1,Protein Coding,0.4648,P35367,anxiety,MONDO_0011918
+PDE4B,phosphodiesterase 4B,Protein Coding,0.4166,Q07343,anxiety,MONDO_0011918
+ADRA2A,adrenoceptor alpha 2A,Protein Coding,0.403,P08913,anxiety,MONDO_0011918
+HTR2A,5-hydroxytryptamine receptor 2A,Protein Coding,0.403,P28223,anxiety,MONDO_0011918
+SLC6A4,solute carrier family 6 member 4,Protein Coding,0.402,P31645,anxiety,MONDO_0011918
+ADRA2B,adrenoceptor alpha 2B,Protein Coding,0.402,P18089,anxiety,MONDO_0011918
+ADRA2C,adrenoceptor alpha 2C,Protein Coding,0.4006,P18825,anxiety,MONDO_0011918
+HTR2C,5-hydroxytryptamine receptor 2C,Protein Coding,0.3957,P28335,anxiety,MONDO_0011918
+APOE,apolipoprotein E,Protein Coding,0.3883,P02649,anxiety,MONDO_0011918
+DRD2,dopamine receptor D2,Protein Coding,0.3822,P14416,anxiety,MONDO_0011918
+MTNR1B,melatonin receptor 1B,Protein Coding,0.3707,P49286,anxiety,MONDO_0011918
+MTNR1A,melatonin receptor 1A,Protein Coding,0.3657,P48039,anxiety,MONDO_0011918
+SNX2,sorting nexin 2,Protein Coding,0.3638,O60749,anxiety,MONDO_0011918
+SLC6A2,solute carrier family 6 member 2,Protein Coding,0.355,P23975,anxiety,MONDO_0011918
+SLC6A3,solute carrier family 6 member 3,Protein Coding,0.3548,Q01959,anxiety,MONDO_0011918
+GRIN2B,glutamate ionotropic receptor NMDA type subunit 2B,Protein Coding,0.3478,Q13224,anxiety,MONDO_0011918
+IGSF9B,immunoglobulin superfamily member 9B,Protein Coding,0.3467,Q9UPX0,anxiety,MONDO_0011918
+OPRM1,opioid receptor mu 1,Protein Coding,0.3437,P35372,anxiety,MONDO_0011918
+PALS1,"protein associated with LIN7 1, MAGUK p55 family member",Protein Coding,0.34,Q8N3R9,anxiety,MONDO_0011918
+GRM3,glutamate metabotropic receptor 3,Protein Coding,0.3388,Q14832,anxiety,MONDO_0011918
+MPPED2,metallophosphoesterase domain containing 2,Protein Coding,0.3359,Q15777,anxiety,MONDO_0011918
+GRIN1,glutamate ionotropic receptor NMDA type subunit 1,Protein Coding,0.3357,Q05586,anxiety,MONDO_0011918
+SCN2A,sodium voltage-gated channel alpha subunit 2,Protein Coding,0.3338,Q99250,anxiety,MONDO_0011918
+COL22A1,collagen type XXII alpha 1 chain,Protein Coding,0.3332,Q8NFW1,anxiety,MONDO_0011918
+GRIN2A,glutamate ionotropic receptor NMDA type subunit 2A,Protein Coding,0.3315,Q12879,anxiety,MONDO_0011918
+GRIN2D,glutamate ionotropic receptor NMDA type subunit 2D,Protein Coding,0.3308,O15399,anxiety,MONDO_0011918
+GRIN3A,glutamate ionotropic receptor NMDA type subunit 3A,Protein Coding,0.329,Q8TCU5,anxiety,MONDO_0011918
+ARPP21,cAMP regulated phosphoprotein 21,Protein Coding,0.3289,Q9UBL0,anxiety,MONDO_0011918
+SCN1A,sodium voltage-gated channel alpha subunit 1,Protein Coding,0.3286,P35498,anxiety,MONDO_0011918
+SCN10A,sodium voltage-gated channel alpha subunit 10,Protein Coding,0.328,Q9Y5Y9,anxiety,MONDO_0011918
+SCN8A,sodium voltage-gated channel alpha subunit 8,Protein Coding,0.3278,Q9UQD0,anxiety,MONDO_0011918
+GRIN3B,glutamate ionotropic receptor NMDA type subunit 3B,Protein Coding,0.3254,O60391,anxiety,MONDO_0011918
+GRIN2C,glutamate ionotropic receptor NMDA type subunit 2C,Protein Coding,0.3253,Q14957,anxiety,MONDO_0011918

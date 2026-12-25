@@ -1,0 +1,51 @@
+symbol,name,type,relevance_score,uniprot_id,matched_disease,disease_id
+APP,amyloid beta precursor protein,Protein Coding,0.8743,P05067,Alzheimer disease,MONDO_0004975
+PSEN1,presenilin 1,Protein Coding,0.8679,P49768,Alzheimer disease,MONDO_0004975
+PSEN2,presenilin 2,Protein Coding,0.819,P49810,Alzheimer disease,MONDO_0004975
+APOE,apolipoprotein E,Protein Coding,0.7883,P02649,Alzheimer disease,MONDO_0004975
+ABCA7,ATP binding cassette subfamily A member 7,Protein Coding,0.7408,Q8IZY2,Alzheimer disease,MONDO_0004975
+SORL1,sortilin related receptor 1,Protein Coding,0.7147,Q92673,Alzheimer disease,MONDO_0004975
+GRIN1,glutamate ionotropic receptor NMDA type subunit 1,Protein Coding,0.7049,Q05586,Alzheimer disease,MONDO_0004975
+ADAM10,ADAM metallopeptidase domain 10,Protein Coding,0.6871,O14672,Alzheimer disease,MONDO_0004975
+CDK5,cyclin dependent kinase 5,Protein Coding,0.6802,Q00535,Alzheimer disease,MONDO_0004975
+GRIN3B,glutamate ionotropic receptor NMDA type subunit 3B,Protein Coding,0.6772,O60391,Alzheimer disease,MONDO_0004975
+ACE,angiotensin I converting enzyme,Protein Coding,0.6501,P12821,Alzheimer disease,MONDO_0004975
+APH1B,aph-1B gamma-secretase subunit,Protein Coding,0.6459,Q8WW43,Alzheimer disease,MONDO_0004975
+ACHE,acetylcholinesterase (Yt blood group),Protein Coding,0.6416,P22303,Alzheimer disease,MONDO_0004975
+GRN,granulin precursor,Protein Coding,0.6372,P28799,Alzheimer disease,MONDO_0004975
+GRIN2B,glutamate ionotropic receptor NMDA type subunit 2B,Protein Coding,0.6348,Q13224,Alzheimer disease,MONDO_0004975
+BCHE,butyrylcholinesterase,Protein Coding,0.6276,P06276,Alzheimer disease,MONDO_0004975
+GRIN2A,glutamate ionotropic receptor NMDA type subunit 2A,Protein Coding,0.6239,Q12879,Alzheimer disease,MONDO_0004975
+CD33,CD33 molecule,Protein Coding,0.6236,P20138,Alzheimer disease,MONDO_0004975
+GRIN2C,glutamate ionotropic receptor NMDA type subunit 2C,Protein Coding,0.6205,Q14957,Alzheimer disease,MONDO_0004975
+SLC6A3,solute carrier family 6 member 3,Protein Coding,0.6175,Q01959,Alzheimer disease,MONDO_0004975
+GRIN2D,glutamate ionotropic receptor NMDA type subunit 2D,Protein Coding,0.6169,O15399,Alzheimer disease,MONDO_0004975
+CDK5R1,cyclin dependent kinase 5 regulatory subunit 1,Protein Coding,0.6148,Q15078,Alzheimer disease,MONDO_0004975
+EPHA1,EPH receptor A1,Protein Coding,0.6131,P21709,Alzheimer disease,MONDO_0004975
+GRIN3A,glutamate ionotropic receptor NMDA type subunit 3A,Protein Coding,0.6115,Q8TCU5,Alzheimer disease,MONDO_0004975
+HFE,homeostatic iron regulator,Protein Coding,0.6036,Q30201,Alzheimer disease,MONDO_0004975
+CDC25B,cell division cycle 25B,Protein Coding,0.5991,P30305,Alzheimer disease,MONDO_0004975
+CR1,complement C3b/C4b receptor 1 (Knops blood group),Protein Coding,0.5959,P17927,Alzheimer disease,MONDO_0004975
+TREM2,triggering receptor expressed on myeloid cells 2,Protein Coding,0.5923,Q9NZC2,Alzheimer disease,MONDO_0004975
+NCK2,NCK adaptor protein 2,Protein Coding,0.5879,O43639,Alzheimer disease,MONDO_0004975
+HMGCR,3-hydroxy-3-methylglutaryl-CoA reductase,Protein Coding,0.5852,P04035,Alzheimer disease,MONDO_0004975
+CLU,clusterin,Protein Coding,0.5836,P10909,Alzheimer disease,MONDO_0004975
+PLCG2,phospholipase C gamma 2,Protein Coding,0.5814,P16885,Alzheimer disease,MONDO_0004975
+FOXO3,forkhead box O3,Protein Coding,0.5746,O43524,Alzheimer disease,MONDO_0004975
+APOC1,apolipoprotein C1,Protein Coding,0.574,P02654,Alzheimer disease,MONDO_0004975
+ADRA2B,adrenoceptor alpha 2B,Protein Coding,0.5637,P18089,Alzheimer disease,MONDO_0004975
+MS4A6A,membrane spanning 4-domains A6A,Protein Coding,0.5623,Q9H2W1,Alzheimer disease,MONDO_0004975
+PSAP,prosaposin,Protein Coding,0.5589,P07602,Alzheimer disease,MONDO_0004975
+SLC6A2,solute carrier family 6 member 2,Protein Coding,0.5583,P23975,Alzheimer disease,MONDO_0004975
+ABI3,ABI family member 3,Protein Coding,0.5551,Q9P2A4,Alzheimer disease,MONDO_0004975
+GSK3B,glycogen synthase kinase 3 beta,Protein Coding,0.5543,P49841,Alzheimer disease,MONDO_0004975
+BIN1,bridging integrator 1,Protein Coding,0.5534,O00499,Alzheimer disease,MONDO_0004975
+MME,membrane metalloendopeptidase,Protein Coding,0.5524,P08473,Alzheimer disease,MONDO_0004975
+CDKN2B,cyclin dependent kinase inhibitor 2B,Protein Coding,0.551,P42772,Alzheimer disease,MONDO_0004975
+JAZF1,JAZF zinc finger 1,Protein Coding,0.5507,Q86VZ6,Alzheimer disease,MONDO_0004975
+SMPD1,sphingomyelin phosphodiesterase 1,Protein Coding,0.5494,P17405,Alzheimer disease,MONDO_0004975
+CTSH,cathepsin H,Protein Coding,0.5493,P09668,Alzheimer disease,MONDO_0004975
+CDKN1A,cyclin dependent kinase inhibitor 1A,Protein Coding,0.5491,P38936,Alzheimer disease,MONDO_0004975
+NDUFAB1,NADH:ubiquinone oxidoreductase subunit AB1,Protein Coding,0.5482,O14561,Alzheimer disease,MONDO_0004975
+PLK1,polo like kinase 1,Protein Coding,0.5429,P53350,Alzheimer disease,MONDO_0004975
+CDK4,cyclin dependent kinase 4,Protein Coding,0.5422,P11802,Alzheimer disease,MONDO_0004975

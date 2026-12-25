@@ -2,7 +2,7 @@ import time
 import requests
 import pandas as pd
 
-OT_URL = "https://api.platform.opentargets.org/api/v4/graphql"
+OT_URL = "https://api.2612.platform.opentargets.org/graphql"
 
 SEARCH_QUERY = """
 query($q: String!) {
